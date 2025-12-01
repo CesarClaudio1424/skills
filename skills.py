@@ -43,7 +43,7 @@ with st.sidebar:
     2. Escribe o pega la lista de Skills.
     3. Cada línea será un nuevo Skill.
     """)
-    st.caption("v2.0 - Batch Processor")
+    st.caption("v2.1 - Case Sensitive")
 
 # --- PANTALLA PRINCIPAL ---
 
@@ -69,14 +69,14 @@ with st.container(border=True):
         skills_input = st.text_area(
             "Lista de Skills", 
             height=200, 
-            placeholder="CARGA_FRAGIL\nCARGA_REFRIGERADA\nCAMION_3500KG\n..."
+            placeholder="Carga_Fragil\nskill_minuscular\nSKILL_MAYUSCULA\n..."
         )
         
         col1, col2 = st.columns([1, 2])
         with col1:
             submitted = st.form_submit_button("🚀 Procesar Lista", use_container_width=True)
         with col2:
-            st.caption("Se procesará cada línea como un skill independiente.")
+            st.caption("Se respetarán mayúsculas y minúsculas tal cual se ingresen.")
 
         if submitted:
             # Validaciones iniciales
@@ -87,8 +87,8 @@ with st.container(border=True):
             else:
                 # Preparar lista
                 raw_lines = skills_input.split('\n')
-                # Limpiar líneas vacías y espacios
-                skills_to_process = [line.strip().upper() for line in raw_lines if line.strip()]
+                # Limpiar líneas vacías y espacios, PERO SIN .upper() para respetar el formato
+                skills_to_process = [line.strip() for line in raw_lines if line.strip()]
                 
                 total_skills = len(skills_to_process)
                 st.info(f"Procesando {total_skills} skills...")
